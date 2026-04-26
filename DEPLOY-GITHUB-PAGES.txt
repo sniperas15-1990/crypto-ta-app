@@ -1,0 +1,25 @@
+GITHUB PAGES AUTO DEPLOY STEPS
+
+1. Create a new PUBLIC repository on GitHub.
+   Example name: crypto-ta-app
+
+2. Upload ALL files from this project ZIP into the repository.
+   Important: package.json, src folder, vite.config.ts, and .github/workflows/deploy.yml must be uploaded.
+
+3. Go to repository Settings > Pages.
+
+4. Under "Build and deployment", set Source to:
+   GitHub Actions
+
+5. Go to the Actions tab.
+   The workflow "Deploy to GitHub Pages" should start automatically.
+
+6. Wait until the workflow shows a green check mark.
+
+7. Your app will be live at:
+   https://YOUR-USERNAME.github.io/YOUR-REPOSITORY-NAME/
+
+If the Actions workflow fails:
+- Open the failed workflow.
+- Copy the error message.
+- Send it to ChatGPT for fixing.

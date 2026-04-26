@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pro trading terminal design system. All colors HSL. */
+
+@layer base {
+  :root {
+    /* Dark trading theme by default */
+    --background: 222 18% 7%;
+    --foreground: 210 25% 96%;
+
+    --card: 222 18% 10%;
+    --card-foreground: 210 25% 96%;
+
+    --popover: 222 18% 10%;
+    --popover-foreground: 210 25% 96%;
+
+    --primary: 38 92% 55%;
+    --primary-foreground: 222 30% 8%;
+
+    --secondary: 222 16% 14%;
+    --secondary-foreground: 210 25% 96%;
+
+    --muted: 222 16% 14%;
+    --muted-foreground: 215 16% 60%;
+
+    --accent: 38 92% 55%;
+    --accent-foreground: 222 30% 8%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 210 25% 98%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 222 30% 8%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 222 30% 8%;
+
+    --bull: 142 71% 45%;
+    --bear: 0 75% 58%;
+    --neutral: 215 16% 60%;
+
+    --border: 222 16% 18%;
+    --input: 222 16% 16%;
+    --ring: 38 92% 55%;
+
+    --radius: 0.625rem;
+
+    --gradient-bull: linear-gradient(135deg, hsl(142 71% 45% / 0.18), hsl(142 71% 45% / 0.02));
+    --gradient-bear: linear-gradient(135deg, hsl(0 75% 58% / 0.18), hsl(0 75% 58% / 0.02));
+    --gradient-panel: linear-gradient(180deg, hsl(222 18% 11%), hsl(222 18% 9%));
+    --shadow-glow: 0 0 0 1px hsl(38 92% 55% / 0.25), 0 8px 30px -10px hsl(38 92% 55% / 0.35);
+    --shadow-panel: 0 1px 0 hsl(222 16% 18%), 0 10px 30px -20px hsl(0 0% 0% / 0.6);
+
+    --sidebar-background: 222 18% 8%;
+    --sidebar-foreground: 210 25% 90%;
+    --sidebar-primary: 38 92% 55%;
+    --sidebar-primary-foreground: 222 30% 8%;
+    --sidebar-accent: 222 16% 14%;
+    --sidebar-accent-foreground: 210 25% 96%;
+    --sidebar-border: 222 16% 18%;
+    --sidebar-ring: 38 92% 55%;
+  }
+
+  .dark {
+    /* same as root – app is dark-first */
+    --background: 222 18% 7%;
+    --foreground: 210 25% 96%;
+    --card: 222 18% 10%;
+    --card-foreground: 210 25% 96%;
+    --popover: 222 18% 10%;
+    --popover-foreground: 210 25% 96%;
+    --primary: 38 92% 55%;
+    --primary-foreground: 222 30% 8%;
+    --secondary: 222 16% 14%;
+    --secondary-foreground: 210 25% 96%;
+    --muted: 222 16% 14%;
+    --muted-foreground: 215 16% 60%;
+    --accent: 38 92% 55%;
+    --accent-foreground: 222 30% 8%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 210 25% 98%;
+    --border: 222 16% 18%;
+    --input: 222 16% 16%;
+    --ring: 38 92% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01", "tnum";
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-border bg-card;
+    background-image: var(--gradient-panel);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pulse-dot {
+    @apply inline-block h-2 w-2 rounded-full bg-success;
+    box-shadow: 0 0 0 0 hsl(var(--success) / 0.6);
+    animation: pulse 1.8s infinite;
+  }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 hsl(var(--success) / 0.55); }
+  70% { box-shadow: 0 0 0 8px hsl(var(--success) / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--success) / 0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fade-in 0.25s ease-out both; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.4); }
